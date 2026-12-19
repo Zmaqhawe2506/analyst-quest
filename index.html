@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyst Quest · Krypto Designz</title>
+<meta name="description" content="Python, SQL and SOC analyst practice game.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080c;--ink:#e8f4f8;--em:#00d4e6;--emd:#3fe3f2;--blue:#2f6bff;--pk:#0f2433;--pki:#c9f3ff;--line:#ffffff1f;--card:#0d151d;--mut:#8fa5b3;--bad:#ff6b81}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#00d4e61a,transparent 60%),radial-gradient(900px 500px at -10% 30%,#2f6bff14,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Poppins",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+pre,code,textarea,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+pre{overflow-x:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 16px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.kd{background:#05080c;color:#e8f4f8;font-size:14px;border-bottom:1px solid #00d4e633}
+.kd .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}
+.kd a{color:#e8f4f8;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:10px;letter-spacing:.5px}.kd a img{width:30px;height:30px}.kd a span{color:#00d4e6}
+#install{display:none;background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;font-weight:600;min-height:36px;padding:6px 14px}
+</style>
+</head>
+<body>
+<div class="kd"><div class="wrap"><a href="https://kryptodesignz.co.za/" aria-label="Back to Krypto Designz"><img src="kd-logo.png" alt="">KRYPTO <span>DESIGNZ</span></a><div class="navr"><button id="sbtn" class="navb">🏆 Scoreboard</button><button id="install">Install app</button></div></div></div>
+<style>
+#top{background:linear-gradient(120deg,#00b8cc 0%,#1f8fff 55%,#2f6bff 100%);color:#fff;position:relative;overflow:hidden}#top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 48px);pointer-events:none}#top .wrap{position:relative;z-index:1}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:28px}
+#top h1{font-size:clamp(34px,6vw,52px)}
+#top p{margin:6px 0 0;max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:#05080ccc;color:#e8f4f8;border:1px solid #ffffff26;border-radius:12px;padding:8px 14px}
+.stat b{font-size:20px;display:block;line-height:1.1}
+.stat small{opacity:.75}
+.xpbar{height:10px;background:#05080c55;border-radius:9px;margin-top:14px;overflow:hidden;max-width:520px}
+.xpbar i{display:block;height:100%;background:#fff;box-shadow:0 0 12px #fff;width:0;transition:width .6s}
+#emblem{width:clamp(110px,18vw,190px)}
+@media(max-width:600px){#top .wrap{grid-template-columns:1fr}#emblem{display:none}}
+</style>
+<header id="top"><div class="wrap">
+  <div>
+    <h1>Analyst Quest</h1><div style="font-weight:600;letter-spacing:2px;font-size:13px;opacity:.9;margin-top:4px">BY KRYPTO DESIGNZ</div>
+    <p>Python, SQL and SOC skills. Pass a level's checkpoint (4 out of 5) to unlock the next one. Anything you miss goes into your review pile until you get it right.</p>
+    <div class="stats" id="stats"></div>
+    <div class="xpbar"><i id="xpfill"></i></div>
+  </div>
+  <svg id="emblem" viewBox="0 0 200 220" aria-hidden="true">
+    <path d="M100 8 186 40v70c0 55-38 88-86 102C52 198 14 165 14 110V40Z" fill="#05080c"/>
+    <path d="M100 24 172 51v58c0 46-31 74-72 87-41-13-72-41-72-87V51Z" fill="#0d151d"/>
+    <rect x="52" y="120" width="18" height="40" rx="3" fill="#00d4e6"/>
+    <rect x="78" y="100" width="18" height="60" rx="3" fill="#2f6bff"/>
+    <rect x="104" y="82" width="18" height="78" rx="3" fill="#00d4e6"/>
+    <circle cx="138" cy="86" r="22" fill="none" stroke="#e8f4f8" stroke-width="9"/>
+    <path d="m153 102 18 18" stroke="#e8f4f8" stroke-width="10" stroke-linecap="round"/>
+    <text x="100" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="22" fill="#00d4e6">&gt;_</text>
+  </svg>
+</div></header>
+
+<style>
+#app{padding-block:28px 48px}
+.band{background:linear-gradient(120deg,#0f2433,#0d1a2e);color:var(--pki);border:1px solid #00d4e640;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.band h2{font-size:24px}
+.band p{margin:4px 0 0}
+.btn{background:#0d151d;color:#e8f4f8;font-weight:600;border:1px solid #00d4e655}.btn:hover:not(:disabled){border-color:#00d4e6;box-shadow:0 0 14px #00d4e640}
+.btn.em{background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;border:0}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.track{background:#0a1118cc;border:1px solid var(--line);border-radius:16px;padding:18px}
+.track h3{font-size:26px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.track h3 small{font-size:14px;font-weight:400;color:var(--mut)}
+.track>p{color:var(--mut);margin:4px 0 14px}
+.lvl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);margin-top:10px;padding:10px 12px}
+.lvl .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);border:2px solid var(--line)}
+.lvl.pass .n{background:var(--em);color:#05080c;border-color:var(--em)}
+.lvl.lock{opacity:.45;cursor:not-allowed}
+.lvl b{display:block;line-height:1.2}
+.lvl small{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0 52px;font-size:14px;min-height:36px;padding:6px 12px;background:transparent;color:var(--emd);border:2px dashed var(--emd)}
+.chip.done{border-style:solid;background:var(--em);color:#05080c;border-color:var(--em)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.boss{margin-top:28px;background:linear-gradient(120deg,#0b1220,#101a35);color:#e8f4f8;border:1px solid #2f6bff66;border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.boss h2{font-size:clamp(26px,4vw,38px)}
+.boss p{margin:6px 0 0;color:#a9c3d1}
+@media(max-width:600px){.boss{grid-template-columns:1fr}}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:28px}
+.side>div{background:#0a1118cc;border:1px solid var(--line);border-radius:16px;padding:18px}
+.side h3{font-size:20px;margin-bottom:6px}
+.side p{margin:0 0 12px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<main id="app" class="wrap"></main>
+
+<style>
+.qcard{max-width:820px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--em)}
+.qcard h2{font-size:clamp(22px,3.4vw,30px);margin:8px 0 14px;line-height:1.2}
+.tag{font-size:14px;color:var(--emd);font-weight:600}
+pre.code{background:#020406;color:#d6f6ff;border:1px solid #00d4e633;padding:16px;border-radius:12px;font-size:14px;line-height:1.6;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--em)}
+.opt.right{background:var(--em);color:#05080c;border-color:var(--em)}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font:16px "JetBrains Mono",monospace;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.why{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--pk);border:1px solid #00d4e633;color:var(--pki)}
+.why b{display:block;font-size:18px;margin-bottom:4px}
+.why.ok{background:var(--em);color:#05080c}
+.res{text-align:center;padding:24px 0}
+.res .big{font-size:clamp(56px,12vw,96px);font-weight:800;line-height:1}
+.res p{max-width:52ch;margin:12px auto}
+</style>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.lab h2{font-size:clamp(24px,3.6vw,34px);margin:6px 0 10px}
+.brief{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.brief p{margin:0 0 8px}
+textarea{width:100%;min-height:260px;font-size:15px;line-height:1.55;padding:14px;border-radius:12px;border:2px solid var(--line);background:#020406;color:#d6f6ff;resize:vertical;tab-size:4}
+.out{background:var(--card);border-radius:12px;padding:14px;min-height:120px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-x:auto}
+.out .ok{color:var(--emd);font-weight:600}
+.out .no{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}
+th{font-weight:600}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.hint{background:var(--pk);border:1px solid #00d4e633;color:var(--pki);border-radius:10px;padding:10px 14px;margin-top:10px}
+</style>
+
+<script>
+{
+/* ---------------- data: sample tables (practice data, made up) ---------------- */
+const SALES=[
+[1,'2026-11-02','Toilet paper 9-pack','Paper',12,65,'Empangeni'],
+[2,'2026-11-02','Bleach 2L','Detergent',8,30,'Richards Bay'],
+[3,'2026-11-03','Dishwashing liquid 750ml','Detergent',20,25,'Johannesburg'],
+[4,'2026-11-05','Floor cleaner 5L','Detergent',3,120,'Empangeni'],
+[5,'2026-11-06','Hand soap 500ml','Soap',15,22,'Johannesburg'],
+[6,'2026-11-08','Toilet paper 9-pack','Paper',25,65,'Johannesburg'],
+[7,'2026-11-09','Paper towel 2-pack','Paper',10,35,'Richards Bay'],
+[8,'2026-11-11','Bleach 2L','Detergent',6,30,'Empangeni'],
+[9,'2026-11-14','Floor cleaner 5L','Detergent',5,120,'Johannesburg'],
+[10,'2026-11-15','Hand soap 500ml','Soap',9,22,'Richards Bay'],
+[11,'2026-11-18','Dishwashing liquid 750ml','Detergent',14,25,'Empangeni'],
+[12,'2026-11-21','Toilet paper 9-pack','Paper',7,65,'Richards Bay']];
+const SALES_COLS=['id','sale_date','product','category','qty','unit_price','branch'];
+const LOGINS=[
+[1,'2026-12-19 21:58:10','analyst','10.0.0.12','SUCCESS'],
+[2,'2026-12-19 22:01:03','admin','203.0.113.45','FAIL'],
+[3,'2026-12-19 22:01:05','admin','203.0.113.45','FAIL'],
+[4,'2026-12-19 22:01:07','root','203.0.113.45','FAIL'],
+[5,'2026-12-19 22:01:09','admin','203.0.113.45','FAIL'],
+[6,'2026-12-19 22:01:10','admin','198.51.100.7','FAIL'],
+[7,'2026-12-19 22:01:11','admin','203.0.113.45','FAIL'],
+[8,'2026-12-19 22:01:12','test','198.51.100.7','FAIL'],
+[9,'2026-12-19 22:01:13','admin','203.0.113.45','FAIL'],
+[10,'2026-12-19 22:01:15','admin','203.0.113.45','SUCCESS'],
+[11,'2026-12-19 22:03:40','guest','10.0.0.20','FAIL'],
+[12,'2026-12-19 22:05:40','analyst','10.0.0.12','SUCCESS']];
+const LOGIN_COLS=['id','ts','username','src_ip','status'];
+const q_=v=>typeof v==='number'?v:"'"+String(v).replace(/'/g,"''")+"'";
+const SEED=`CREATE TABLE sales(id INTEGER, sale_date TEXT, product TEXT, category TEXT, qty INTEGER, unit_price REAL, branch TEXT);
+CREATE TABLE logins(id INTEGER, ts TEXT, username TEXT, src_ip TEXT, status TEXT);
+`+SALES.map(r=>`INSERT INTO sales VALUES(${r.map(q_).join(',')});`).join('\n')+'\n'+LOGINS.map(r=>`INSERT INTO logins VALUES(${r.map(q_).join(',')});`).join('\n');
+
+const LOG=`Dec 19 22:01:03 sshd: Failed password for admin from 203.0.113.45
+Dec 19 22:01:05 sshd: Failed password for admin from 203.0.113.45
+Dec 19 22:01:07 sshd: Failed password for root from 203.0.113.45
+Dec 19 22:01:09 sshd: Failed password for admin from 203.0.113.45
+Dec 19 22:01:12 sshd: Accepted password for admin from 203.0.113.45
+Dec 19 22:05:40 sshd: Accepted publickey for analyst from 10.0.0.12`;
+
+/* ---------------- tracks, levels, questions ----------------
+   t:'mc' (a = index of right option) or t:'in' (a = accepted answers)  w = why it matters */
+const TRACKS=[
+{id:'py',name:'Python',blurb:'Read code, predict output, then write real functions.',levels:[
+ {title:'Variables & types',qs:[
+  {t:'mc',q:'What does this print?',c:`x = 5\ny = "5"\nprint(x * 2, y * 2)`,o:['10 10','10 55','55 55','Error'],a:1,w:'x is a number, so x * 2 is 10. y is text, and * on text repeats it, so "5" * 2 is "55". Mixing up numbers and text is one of the most common bugs when you read data from files, because everything arrives as text.'},
+  {t:'in',q:'What does this print?',c:`print(type(3.0).__name__)`,a:['float'],w:'Any number with a decimal point is a float. Whole numbers are int. Knowing the type tells you what operations are allowed.'},
+  {t:'mc',q:'Which is a valid variable name?',o:['2fast','my-name','total_sales','class'],a:2,w:'Names cannot start with a digit, cannot contain a hyphen (Python reads it as minus), and cannot be a keyword like class. snake_case like total_sales is the Python convention.'},
+  {t:'in',q:'What does this print?',c:`print(7 // 2, 7 % 2)`,a:['3 1'],w:'// is whole-number division (7 ÷ 2 = 3 remainder 1) and % gives the remainder. % is handy for things like "every 2nd row" or checking even/odd.'},
+  {t:'mc',q:'What does this print?',c:`name = "soc"\nprint(name.upper() + "!")`,o:['soc!','SOC!','Soc!','Error'],a:1,w:'.upper() returns a new uppercase copy. + joins text. Analysts upper() or lower() values before comparing, so "Admin" and "admin" match.'}]},
+ {title:'Lists & loops',lab:'avg',qs:[
+  {t:'in',q:'What does this print?',c:`ips = ["10.0.0.1", "8.8.8.8", "10.0.0.9"]\nprint(len(ips))`,a:['3'],w:'len() counts the items in a list. Counting events is the first step in almost every log or data question.'},
+  {t:'mc',q:'What does this print?',c:`nums = [4, 8, 15]\nprint(nums[-1])`,o:['4','8','15','Error'],a:2,w:'Negative indexes count from the end: -1 is the last item. Lists start at index 0 from the front.'},
+  {t:'in',q:'What does this print?',c:`total = 0\nfor n in [2, 3, 5]:\n    total += n\nprint(total)`,a:['10'],w:'The loop adds each number to total: 0+2+3+5 = 10. This "running total" pattern is how sum() works under the hood.'},
+  {t:'mc',q:'Looping over range(3) gives you which numbers?',o:['1, 2, 3','0, 1, 2','0, 1, 2, 3','3'],a:1,w:'range(3) starts at 0 and stops before 3. Python ranges always exclude the end number.'},
+  {t:'in',q:'What does this print?',c:`print([x * 2 for x in [1, 2, 3]])`,a:['[2, 4, 6]'],w:'A list comprehension builds a new list in one line: "x * 2 for each x". You will use these all the time to clean or filter data.'}]},
+ {title:'Strings & log lines',lab:'fails',qs:[
+  {t:'in',q:'What does this print?',c:`line = "FAIL admin 203.0.113.45"\nprint(line.split()[2])`,a:['203.0.113.45'],w:'.split() breaks text on spaces into a list: ["FAIL","admin","203.0.113.45"]. Index 2 is the IP. This is exactly how you pull fields out of log lines.'},
+  {t:'mc',q:'What does this evaluate to?',c:`"FAIL" in "LOGIN FAIL root"`,o:['True','False','"FAIL"','Error'],a:0,w:'in checks whether one piece of text appears inside another. It is the simplest way to filter log lines.'},
+  {t:'in',q:'What does this print?',c:`print("a,b,c".split(",")[1])`,a:['b'],w:'split(",") breaks on commas, which is how a CSV row turns into fields. Index 1 is the second field.'},
+  {t:'mc',q:'What does this print?',c:`user = "analyst"\nprint(f"hi {user}")`,o:['hi {user}','hi analyst','f"hi analyst"','Error'],a:1,w:'An f-string fills in whatever is inside { }. Great for building report lines like f"{ip} failed {n} times".'},
+  {t:'in',q:'What does this print?',c:`print("  root  ".strip())`,a:['root'],w:'.strip() removes spaces and newlines at both ends. Lines read from files end in "\\n", so you strip almost every line you read.'}]},
+ {title:'Dicts & functions',lab:'topip',qs:[
+  {t:'in',q:'What does this print?',c:`counts = {"FAIL": 3}\ncounts["FAIL"] += 1\nprint(counts["FAIL"])`,a:['4'],w:'A dict maps keys to values. Counting things by key (IP → number of failures) is the core of log analysis.'},
+  {t:'mc',q:'What does this print?',c:`d = {"a": 1}\nprint(d.get("b", 0))`,o:['None','0','KeyError','b'],a:1,w:'.get(key, default) returns the default when the key is missing instead of crashing. d["b"] would raise a KeyError.'},
+  {t:'in',q:'What does this print?',c:`def sq(n):\n    return n * n\n\nprint(sq(4))`,a:['16'],w:'def creates a reusable function; return sends a value back. Wrapping logic in functions makes your scripts testable.'},
+  {t:'mc',q:'A function with no return statement gives back…',o:['0','an empty string','None','False'],a:2,w:'Without return, Python returns None. If your result is mysteriously None, check that you wrote return.'},
+  {t:'in',q:'What does this print?',c:`from collections import Counter\nc = Counter(["a", "b", "a"])\nprint(c.most_common(1)[0][0])`,a:['a'],w:'Counter counts items for you. most_common(1) gives [("a", 2)], so [0][0] is "a". One line to find the noisiest IP in a log.'}]}
+]},
+{id:'da',name:'SQL & data',blurb:'Query tables, summarise, join, and think like an analyst.',levels:[
+ {title:'SELECT & WHERE',lab:'emp',qs:[
+  {t:'mc',q:'Which clause keeps only the rows you want?',o:['ORDER BY','WHERE','GROUP BY','SELECT'],a:1,w:'WHERE filters rows before anything else happens. SELECT picks columns, ORDER BY sorts, GROUP BY summarises.'},
+  {t:'in',q:'Fill the blank.',c:`SELECT * FROM sales ____ branch = 'Empangeni';`,a:['where'],w:'WHERE + a condition returns only matching rows. The text value goes in single quotes.'},
+  {t:'mc',q:'What does SELECT DISTINCT branch FROM sales return?',o:['Every row','Each branch once','How many branches there are','An error'],a:1,w:'DISTINCT removes duplicates. Use it to see what values exist in a column before you analyse it.'},
+  {t:'mc',q:'How do you write a text value in SQL?',o:['"Empangeni" in double quotes','\'Empangeni\' in single quotes','Empangeni with no quotes','With backticks'],a:1,w:'Standard SQL uses single quotes for text. Double quotes are for column names in many databases, which causes confusing errors.'},
+  {t:'in',q:'Which two words sort your results?',a:['order by'],w:'ORDER BY column sorts ascending; add DESC for biggest first. "Top 10" questions are ORDER BY … DESC LIMIT 10.'}]},
+ {title:'Aggregates & GROUP BY',lab:'rev',qs:[
+  {t:'mc',q:'SELECT COUNT(*) FROM sales returns…',o:['the total of qty','the number of rows','the number of columns','the first row'],a:1,w:'COUNT(*) counts rows. It is the quickest sanity check on any table: how much data am I looking at?'},
+  {t:'in',q:'Which function gives the average?',a:['avg','avg()'],w:'AVG(column). The other common aggregates are SUM, COUNT, MIN and MAX.'},
+  {t:'mc',q:'To filter after grouping (e.g. only branches with revenue over R2 000) you use…',o:['WHERE','HAVING','FILTER','LIMIT'],a:1,w:'WHERE runs before grouping, so it cannot see totals. HAVING runs after GROUP BY and can filter on SUM(), COUNT() and so on.'},
+  {t:'mc',q:'Which clause order is correct?',o:['SELECT, FROM, GROUP BY, WHERE','SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY','FROM, SELECT, WHERE, ORDER BY','SELECT, WHERE, FROM'],a:1,w:'Memorise this order. Many SQL errors are just clauses in the wrong place.'},
+  {t:'in',q:'Three sales had qty 2, 4 and 6. What is AVG(qty)?',a:['4','4.0'],w:'(2 + 4 + 6) ÷ 3 = 4. Doing a quick hand check like this catches wrong queries before your boss does.'}]},
+ {title:'JOINs',qs:[
+  {t:'mc',q:'An INNER JOIN returns…',o:['all rows from both tables','only rows that match in both tables','all rows from the left table','no rows'],a:1,w:'INNER JOIN keeps only pairs that match on the ON condition. Unmatched rows disappear, which can silently shrink your data.'},
+  {t:'mc',q:'A LEFT JOIN keeps…',o:['only matches','every row from the left table','every row from the right table','duplicates only'],a:1,w:'LEFT JOIN keeps every row of the first (left) table, matched or not. Use it when you must not lose records, like all customers even those with no orders.'},
+  {t:'in',q:'In a LEFT JOIN, right-table columns with no match show as…',a:['null'],w:'Missing matches come back as NULL. You test for them with IS NULL, never = NULL.'},
+  {t:'mc',q:'What does ON s.product_id = p.id do?',o:['Sorts rows','Says how rows from the two tables match up','Filters groups','Renames a column'],a:1,w:'ON is the matching rule. Getting it wrong multiplies rows, a classic cause of inflated totals.'},
+  {t:'mc',q:'How do you find customers with no orders?',o:['INNER JOIN orders … WHERE o.id IS NULL','LEFT JOIN orders … WHERE o.id IS NULL','RIGHT JOIN only','GROUP BY customer'],a:1,w:'LEFT JOIN keeps every customer; WHERE o.id IS NULL keeps the ones with no matching order. Same trick finds users with no logins, products never sold, and so on.'}]},
+ {title:'Analyst thinking',qs:[
+  {t:'mc',q:'The sales table has qty and unit_price. Revenue for each row is…',o:['qty + unit_price','qty * unit_price','SUM(qty)','AVG(unit_price)'],a:1,w:'Revenue = quantity × price. Then SUM(qty * unit_price) gives total revenue for a group.'},
+  {t:'in',q:'Revenue was R40 000 last month and R50 000 this month. What is the % growth? (number only)',a:['25','25%'],w:'(new − old) ÷ old × 100 = 10 000 ÷ 40 000 × 100 = 25%. Always divide by the old value.'},
+  {t:'mc',q:'Order values: 10, 12, 11, 90. Which best shows a typical order?',o:['Mean','Median','Max','Sum'],a:1,w:'The single 90 drags the mean up to 30.75. The median (11.5) ignores outliers, so it shows what a normal order looks like.'},
+  {t:'mc',q:'Best chart for revenue over 12 months?',o:['Pie chart','Line chart','Scatter plot','A wall of numbers'],a:1,w:'Change over time is a line chart. Pie charts are for parts of a whole and get hard to read beyond 4–5 slices.'},
+  {t:'mc',q:'You find duplicate rows in your data. First step?',o:['Delete the whole column','Find out why, then remove duplicates using a unique key','Ignore them','Average them together'],a:1,w:'Duplicates usually come from a bad JOIN or a double import. Fix the cause, then dedupe on a key like id, otherwise your totals are wrong.'}]}
+]},
+{id:'cy',name:'Cyber / SOC',blurb:'Blue team basics: concepts, networks, logs and threats.',levels:[
+ {title:'CIA & core ideas',lab:'sha',qs:[
+  {t:'mc',q:'The CIA triad stands for…',o:['Confidentiality, Integrity, Availability','Control, Identity, Access','Cyber, Intelligence, Analysis','Confidentiality, Identity, Authentication'],a:0,w:'Every security control protects at least one of these: keeping data secret, keeping it unchanged, and keeping it reachable.'},
+  {t:'mc',q:'A DDoS attack mainly targets…',o:['Confidentiality','Integrity','Availability','Authentication'],a:2,w:'A DDoS floods a service so real users cannot reach it. Nothing is stolen; the damage is downtime.'},
+  {t:'mc',q:'Comparing a file\'s hash before and after a download checks its…',o:['confidentiality','integrity','availability','speed'],a:1,w:'If even one byte changes, the hash changes completely. That proves whether a file was tampered with.'},
+  {t:'in',q:'Name the principle: give each user only the access they need for their job.',a:['least privilege','principle of least privilege','the principle of least privilege'],w:'Least privilege limits damage when an account is stolen. An attacker with a shop assistant\'s login should not reach the payroll system.'},
+  {t:'mc',q:'Which one is real multi-factor authentication (MFA)?',o:['Two different passwords','A password plus a code from your phone','One very long password','A security question plus a PIN'],a:1,w:'MFA means factors of different kinds: something you know (password) plus something you have (phone). Two "know" factors are still one kind.'}]},
+ {title:'Networks & ports',qs:[
+  {t:'in',q:'Default port for HTTPS?',a:['443'],w:'HTTPS = 443, HTTP = 80. In firewall and SIEM logs you read ports constantly, so these become second nature.'},
+  {t:'in',q:'Default port for SSH?',a:['22'],w:'SSH (remote login to Linux) uses 22. It is one of the most attacked ports on the internet, as you saw in Bandit.'},
+  {t:'mc',q:'What does DNS do?',o:['Encrypts traffic','Turns names like google.com into IP addresses','Blocks malware','Assigns MAC addresses'],a:1,w:'DNS is the internet\'s phone book. Analysts watch DNS logs because malware often looks up strange domains.'},
+  {t:'mc',q:'Which IP address is private (inside a home or office network)?',o:['8.8.8.8','192.168.1.10','203.0.113.45','1.1.1.1'],a:1,w:'Private ranges are 10.x.x.x, 172.16–31.x.x and 192.168.x.x. A login from a public IP to an internal admin account deserves a closer look.'},
+  {t:'in',q:'Port 3389 is used by which Windows remote access protocol? (letters)',a:['rdp'],w:'RDP on 3389 is a top ransomware entry point when left open to the internet.'}]},
+ {title:'Log analysis',lab:'brute',qs:[
+  {t:'in',q:'Read the log. Which IP is attacking?',c:LOG,a:['203.0.113.45'],w:'One outside IP fires repeated failed passwords within seconds. 10.0.0.12 is internal and uses a key, which is normal.'},
+  {t:'mc',q:'What kind of attack is this?',c:LOG,o:['Phishing','Brute force','SQL injection','DDoS'],a:1,w:'Many fast password guesses against the same service = brute force. The 2-second gaps show it is automated.'},
+  {t:'mc',q:'Which line worries you most?',c:LOG,o:['The first failed password','The failed attempt on root','"Accepted password for admin from 203.0.113.45"','The analyst publickey login'],a:2,w:'Failures are noise; a success from the attacking IP means they are in. That turns an alert into an incident.'},
+  {t:'in',q:'How many failed attempts are in the log?',c:LOG,a:['4'],w:'Four "Failed password" lines. Counting accurately matters: it goes into your incident ticket.'},
+  {t:'mc',q:'Best first action as a SOC analyst?',c:LOG,o:['Delete the logs','Contain: block the IP, lock and reset admin, then escalate','Email the attacker','Wait to see what happens'],a:1,w:'Contain first, then escalate with evidence. Never delete logs; they are your evidence.'}]},
+ {title:'Phishing & threats',lab:'strong',qs:[
+  {t:'mc',q:'Which link really belongs to sparklingpro.co.za?',o:['sparklingpro.co.za.login-check.net','login.sparklingpro.co.za','sparkIingpro.co.za (capital I, not l)','sparklingpro-co.za'],a:1,w:'Read the domain from the right: the real owner is the part just before the first /. login.sparklingpro.co.za is a subdomain of the real site; the first one belongs to login-check.net.'},
+  {t:'mc',q:'Ransomware…',o:['steals browser cookies','encrypts files and demands payment','floods a network','scans for open ports'],a:1,w:'Ransomware locks your data and demands money. Offline backups are the best defence.'},
+  {t:'in',q:'Linux command to list all files, including hidden ones?',a:['ls -a','ls -la','ls -al','ls -lah'],w:'-a shows dotfiles like .bashrc. Attackers like to hide things in dotfiles, which is why Bandit kept making you use it.'},
+  {t:'mc',q:'What is a SIEM for?',o:['Writing code','Collecting and correlating logs and alerts in one place','Hosting websites','Cracking passwords'],a:1,w:'A SIEM (like Splunk or Microsoft Sentinel) is where a SOC analyst spends the day: searching logs and triaging alerts.'},
+  {t:'mc',q:'Why report a phishing email even if you did not click it?',o:['It is not needed','Others probably got it too, and the SOC can block it for everyone','So IT can read your inbox','To get the sender arrested'],a:1,w:'One report lets the team block the sender and pull the email from every inbox before someone else clicks.'}]}
+]}];
+
+const BOSS={title:'Incident: the midnight login',qs:[
+ {t:'in',q:'A SOC alert fires. The logins table has columns id, ts, username, src_ip, status. Which column do you GROUP BY to find the attacking machine?',a:['src_ip'],w:'Grouping by source IP shows which machine is generating the failures.'},
+ {t:'mc',q:'Which query lists IPs with 5 or more failed logins?',o:["SELECT src_ip FROM logins WHERE COUNT(*) >= 5","SELECT src_ip, COUNT(*) FROM logins WHERE status = 'FAIL' GROUP BY src_ip HAVING COUNT(*) >= 5","SELECT * FROM logins ORDER BY src_ip","SELECT src_ip FROM logins HAVING status = 'FAIL'"],a:1,w:'Filter rows with WHERE, group by IP, then filter groups with HAVING. You cannot put COUNT(*) in WHERE.'},
+ {t:'mc',q:'Your Python helper does this. What is fails?',c:`lines = open("auth.log").read().splitlines()\nfails = [l for l in lines if "Failed" in l]`,o:['The number of failed lines','A list of only the failed log lines','The first failed line','True or False'],a:1,w:'A list comprehension with an if filters a list. len(fails) would then give the count.'},
+ {t:'in',q:'The attacker got a successful login right after the failures. Which account must be locked and reset?',c:LOG,a:['admin'],w:'"Accepted password for admin" from the attacking IP means admin is compromised.'},
+ {t:'mc',q:'Which is the strongest evidence of a breach?',o:['Many failures','A success from the same IP straight after the failures','The root attempt','The analyst login'],a:1,w:'Fail, fail, fail, success from one IP is the classic brute-force-success pattern.'},
+ {t:'mc',q:'What goes in your incident write-up?',o:['Only your opinion','Timeline, indicators (IP, account), impact, actions taken, recommendations','A guess at the attacker\'s name','Nothing, just close the ticket'],a:1,w:'A good report lets the next analyst understand what happened in two minutes. This is also great material for your soc-journey portfolio.'}]};
+
+/* ---------------- labs (real code, run in the browser) ---------------- */
+const LABS={
+ avg:{title:'Average sale',kind:'py',brief:'Write avg(nums) that returns the mean of a list, rounded to 2 decimals. An empty list should return 0 (dividing by zero would crash).',start:`def avg(nums):\n    # your code here\n    pass\n\nprint(avg([2, 4, 6]))`,test:`assert avg([2,4,6]) == 4, "avg([2,4,6]) should be 4"\nassert avg([1,2]) == 1.5, "avg([1,2]) should be 1.5"\nassert avg([1,2,2]) == 1.67, "avg([1,2,2]) should be 1.67 (rounded)"\nassert avg([]) == 0, "avg([]) should be 0, not crash"`,hint:'Check if not nums: first. Then use sum(nums) / len(nums) and round(value, 2).',sol:`def avg(nums):\n    if not nums:\n        return 0\n    return round(sum(nums) / len(nums), 2)`},
+ fails:{title:'Count the failures',kind:'py',brief:'Each log line looks like "FAIL admin 203.0.113.45" or "OK analyst 10.0.0.12". Write count_fails(lines) that returns how many lines start with FAIL.',start:`def count_fails(lines):\n    # your code here\n    pass\n\nlog = ["FAIL admin 203.0.113.45", "OK analyst 10.0.0.12", "FAIL root 203.0.113.45"]\nprint(count_fails(log))`,test:`assert count_fails(["FAIL a 1.1.1.1","OK b 2.2.2.2","FAIL c 3.3.3.3"]) == 2, "expected 2 failures"\nassert count_fails([]) == 0, "an empty log has 0 failures"\nassert count_fails(["OK x 1.1.1.1"]) == 0, "no FAIL lines should give 0"`,hint:'Loop over lines and add 1 when line.startswith("FAIL"). Or: sum(1 for l in lines if l.startswith("FAIL")).',sol:`def count_fails(lines):\n    return sum(1 for l in lines if l.startswith("FAIL"))`},
+ topip:{title:'Find the noisiest IP',kind:'py',brief:'Same log format. Write top_ip(lines) that returns the IP with the most FAIL lines. Return None if there are no failures.',start:`def top_ip(lines):\n    # your code here\n    pass\n\nlog = [\n    "FAIL admin 203.0.113.45",\n    "FAIL admin 198.51.100.7",\n    "FAIL root 203.0.113.45",\n    "OK analyst 10.0.0.12",\n]\nprint(top_ip(log))`,test:`assert top_ip(["FAIL a 9.9.9.9","FAIL b 1.1.1.1","FAIL c 9.9.9.9","OK d 1.1.1.1","OK e 1.1.1.1"]) == "9.9.9.9", "only FAIL lines count"\nassert top_ip(["OK a 1.1.1.1"]) is None, "no failures should return None"`,hint:'Build a dict of counts: ip = line.split()[2]. Or use collections.Counter and .most_common(1).',sol:`from collections import Counter\n\ndef top_ip(lines):\n    c = Counter(l.split()[2] for l in lines if l.startswith("FAIL"))\n    return c.most_common(1)[0][0] if c else None`},
+ sha:{title:'Fingerprint a file',kind:'py',brief:'Hashes prove integrity. Write sha256_hex(text) that returns the SHA-256 hash of the text as a 64-character hex string. Then see how one changed letter changes everything.',start:`import hashlib\n\ndef sha256_hex(text):\n    # your code here\n    pass\n\nprint(sha256_hex("invoice total R1670"))\nprint(sha256_hex("invoice total R7670"))`,test:`import hashlib as _h\nassert sha256_hex("abc") == _h.sha256(b"abc").hexdigest(), "hash of 'abc' is wrong"\nassert len(sha256_hex("x")) == 64, "a SHA-256 hex string is 64 characters"`,hint:'hashlib.sha256() needs bytes: text.encode(). Then call .hexdigest().',sol:`import hashlib\n\ndef sha256_hex(text):\n    return hashlib.sha256(text.encode()).hexdigest()`},
+ strong:{title:'Password policy checker',kind:'py',brief:'Write is_strong(pw): True only if it is at least 12 characters and has a lowercase letter, an uppercase letter and a digit.',start:`def is_strong(pw):\n    # your code here\n    pass\n\nprint(is_strong("Sparkle2026!x"))\nprint(is_strong("password"))`,test:`assert is_strong("Sparkle2026!x") is True, "Sparkle2026!x should pass"\nassert is_strong("Short1Aa") is False, "too short"\nassert is_strong("alllowercase123") is False, "needs an uppercase letter"\nassert is_strong("ALLUPPERCASE123") is False, "needs a lowercase letter"\nassert is_strong("NoDigitsHereAtAll") is False, "needs a digit"`,hint:'any(c.isupper() for c in pw) checks for an uppercase letter. Do the same with islower and isdigit, plus len(pw) >= 12.',sol:`def is_strong(pw):\n    return (len(pw) >= 12\n            and any(c.islower() for c in pw)\n            and any(c.isupper() for c in pw)\n            and any(c.isdigit() for c in pw))`},
+ emp:{title:'Empangeni sales',kind:'sql',brief:'Show product and qty for every Empangeni sale, biggest qty first.',start:`SELECT product, qty\nFROM sales\n-- add your filter and sort`,expect:`SELECT product, qty FROM sales WHERE branch='Empangeni' ORDER BY qty DESC`,ordered:true,hint:"WHERE branch = 'Empangeni' then ORDER BY qty DESC.",sol:`SELECT product, qty\nFROM sales\nWHERE branch = 'Empangeni'\nORDER BY qty DESC;`},
+ rev:{title:'Revenue by branch',kind:'sql',brief:'Return branch and total revenue (qty × unit_price summed), highest revenue first.',start:`SELECT branch, ...\nFROM sales\n`,expect:`SELECT branch, SUM(qty*unit_price) r FROM sales GROUP BY branch ORDER BY r DESC`,ordered:true,hint:'SUM(qty * unit_price) AS revenue, GROUP BY branch, ORDER BY revenue DESC.',sol:`SELECT branch, SUM(qty * unit_price) AS revenue\nFROM sales\nGROUP BY branch\nORDER BY revenue DESC;`},
+ brute:{title:'Brute-force hunt',kind:'sql',brief:'Using the logins table, return src_ip and its number of FAIL logins, only for IPs with 5 or more failures.',start:`SELECT src_ip, COUNT(*) AS fails\nFROM logins\n`,expect:`SELECT src_ip, COUNT(*) FROM logins WHERE status='FAIL' GROUP BY src_ip HAVING COUNT(*)>=5`,ordered:false,hint:"WHERE status = 'FAIL', GROUP BY src_ip, HAVING COUNT(*) >= 5.",sol:`SELECT src_ip, COUNT(*) AS fails\nFROM logins\nWHERE status = 'FAIL'\nGROUP BY src_ip\nHAVING COUNT(*) >= 5;`},
+ pysand:{title:'Python sandbox',kind:'py',free:true,brief:'Free practice. Write any Python and press Run. Nothing is graded here.',start:`# Try anything\nlog = ["FAIL admin 203.0.113.45", "OK analyst 10.0.0.12"]\nfor line in log:\n    status, user, ip = line.split()\n    print(f"{user:8} {ip:15} {status}")`},
+ sqlsand:{title:'SQL sandbox',kind:'sql',free:true,brief:'Free practice on the sales and logins tables. One query at a time.',start:`SELECT category, COUNT(*) AS sales, SUM(qty * unit_price) AS revenue\nFROM sales\nGROUP BY category\nORDER BY revenue DESC;`}
+};
+
+/* ---------------- index ---------------- */
+const Q={};const LVL={};
+TRACKS.forEach(t=>t.levels.forEach((l,i)=>{l.id=t.id+(i+1);l.track=t;l.i=i;LVL[l.id]=l;l.qs.forEach((q,j)=>{q.id=l.id+'-'+j;Q[q.id]=q});if(l.lab)LABS[l.lab].after=l.id}));
+BOSS.qs.forEach((q,j)=>{q.id='boss-'+j;Q[q.id]=q});
+const RANKS=[[0,'Intern'],[150,'Trainee analyst'],[400,'Junior analyst'],[800,'SOC analyst L1'],[1300,'Data detective'],[2000,'Threat hunter']];
+
+/* ---------------- state ---------------- */
+const KEY='analyst-quest-v1';
+const def=()=>({xp:0,best:{},review:[],labs:{},streak:0,day:'',boss:false,rl:1,ans:0,cor:0,hist:[],bs:0});
+let S=def();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(def(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function gain(n){S.xp+=n;const t=today();if(S.day!==t){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.day===today(y)?S.streak+1:1;S.day=t}S.bs=Math.max(S.bs||0,S.streak);save();stats();xpPop(n)}
+const passed=id=>(S.best[id]||0)>=4;
+/* ---- link to the 8-week SQL Data Analyst roadmap (Study Desk) ---- */
+const PLAN=[null,
+ ['SELECT, WHERE, ORDER BY','SQL level 1 + the Empangeni sales lab'],
+ ['GROUP BY and aggregates','SQL level 2 + the Revenue by branch lab'],
+ ['JOINs','SQL level 3: JOINs'],
+ ['Subqueries, CASE, dates','SQL level 4: Analyst thinking'],
+ ['Project 1: my own business data','Replay SQL levels, clear the review pile, use the SQL sandbox'],
+ ['Power BI basics','Keep SQL fresh: review pile + SQL sandbox'],
+ ['DAX + Project 2: sales dashboard','Keep SQL fresh: review pile + SQL sandbox'],
+ ['Portfolio, CV and applications','Replay the boss incident and every SQL lab for interviews']];
+const SQLMAX=[0,1,2,3,4,4,4,4,4];
+const CYBER_FROM='2027-02-01';
+const gate=l=>{if(l.track.id==='da'&&l.i>=SQLMAX[S.rl||1])return 'roadmap';if(l.track.id==='cy'&&today()<CYBER_FROM)return 'parked';return null};
+const open=l=>!gate(l)&&(l.i===0||passed(l.track.levels[l.i-1].id));
+const lockMsg=l=>{const g=gate(l);if(g==='roadmap'){let w=SQLMAX.findIndex(m=>m>l.i);return 'Unlocks at roadmap Level '+w}if(g==='parked')return 'Parked until February (your plan)';return 'Pass the level above to unlock'};
+const bossOpen=()=>['py2','da2','cy2'].every(passed);
+const rank=x=>{let r=RANKS[0],n=null;for(const k of RANKS){if(x>=k[0])r=k;else{n=k;break}}return{r,n}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+function stats(){
+ const {r,n}=rank(S.xp);
+ const done=Object.keys(S.best).filter(passed).length,total=Object.keys(LVL).length;
+ $('stats').innerHTML=[[S.xp,'XP'],[r[1],'Rank'],[S.streak+(S.streak===1?' day':' days'),'Streak'],[done+' / '+total,'Levels passed']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><small>${s}</small></div>`).join('');
+ const lo=r[0],hi=n?n[0]:r[0]+1;
+ $('xpfill').style.width=(n?Math.min(100,(S.xp-lo)/(hi-lo)*100):100)+'%';
+ $('xpfill').parentElement.title=n?`${hi-S.xp} XP to ${n[1]}`:'Top rank reached';
+}
+
+/* ---------------- home ---------------- */
+function nextStep(){
+ for(const t of TRACKS)for(const l of t.levels)if(open(l)&&!passed(l.id))return l;
+ return null;
+}
+function home(){
+ stats();scrollTo(0,0);
+ const nx=nextStep(),rv=S.review.length;
+ const rl=S.rl||1,pl=PLAN[rl];
+ app.innerHTML=`
+ <div class="side" style="margin:0 0 20px"><div style="grid-column:1/-1;border-color:var(--em)">
+  <h3>My roadmap: Level ${rl} of 8 · ${esc(pl[0])}</h3>
+  <p><b>Today in Analyst Quest:</b> ${esc(pl[1])}. Python stays on the side. The Cyber track is parked until February.</p>
+  <div class="row" style="align-items:center"><label for="rlsel" style="font-weight:600">Roadmap level</label>
+  <select id="rlsel" style="font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)">${PLAN.slice(1).map((p,k)=>`<option value="${k+1}" ${k+1===rl?'selected':''}>Level ${k+1}: ${esc(p[0])}</option>`).join('')}</select>
+  <small style="color:var(--mut)">Only move this up after you pass that level's checkpoint and quiz on the Study Desk.</small></div>
+ </div></div>
+ <div class="band"><div><h2>${rv?`${rv} question${rv>1?'s':''} to review`:nx?`Next up: ${esc(nx.track.name)} · ${esc(nx.title)}`:'Every level passed'}</h2>
+ <p>${rv?'Clear your review pile first. Repetition is how it sticks.':nx?'Pass it with 4 out of 5 to unlock the next level.':'Run the labs again, try the sandbox, or replay the incident.'}</p></div>
+ <div class="row">${rv?`<button class="btn" data-go="review">Review now</button>`:''}${nx?`<button class="btn ${rv?'ghost':''}" data-lvl="${nx.id}">Start level</button>`:''}</div></div>
+ <div class="tracks">${TRACKS.map(t=>`<section class="track"><h3>${esc(t.name)}<small>${t.levels.filter(l=>passed(l.id)).length}/${t.levels.length}</small></h3><p>${esc(t.blurb)}</p>
+ ${t.levels.map(l=>{const o=open(l),p=passed(l.id),b=S.best[l.id];
+  return `<button class="lvl ${p?'pass':''} ${o?'':'lock'} ${nx&&nx.id===l.id?'next':''}" ${o?`data-lvl="${l.id}"`:'disabled'}><span class="n">${p?'✓':l.i+1}</span><span><b>${esc(l.title)}</b><small>${o?(b!=null?`Best ${b}/5`:'5 questions'):esc(lockMsg(l))}</small></span><span aria-hidden="true">${o?'→':'🔒'}</span></button>`+
+  (l.lab?`<button class="chip ${S.labs[l.lab]?'done':''}" ${p?`data-lab="${l.lab}"`:'disabled'}>${S.labs[l.lab]?'✓ ':''}Lab: ${esc(LABS[l.lab].title)}</button>`:'')}).join('')}
+ </section>`).join('')}</div>
+ <div class="boss"><div><h2>${esc(BOSS.title)}</h2><p>${bossOpen()?'A mixed SOC incident using Python, SQL and log reading. Pass to earn 100 XP.':(today()<CYBER_FROM?'Unlocks in February, when the Cyber track opens, after level 2 in all three tracks.':'Unlocks when you have passed level 2 in all three tracks.')}${S.boss?' Completed.':''}</p></div>
+ <button class="btn em" ${bossOpen()?'data-go="boss"':'disabled'}>${S.boss?'Replay incident':'Start incident'}</button></div>
+ ${boardCard()}
+ <div class="side">
+  <div><h3>Sandbox</h3><p>Free practice with real Python and SQL, no grading.</p><div class="row"><button class="btn" data-lab="pysand">Python</button><button class="btn" data-lab="sqlsand">SQL</button></div></div>
+  <div><h3>Practice tables</h3><p>The SQL labs use a made-up cleaning-products <b>sales</b> table and a <b>logins</b> table from a fake SSH server.</p><button class="btn ghost" data-lab="sqlsand">Explore the data</button></div>
+  <div><h3>Progress</h3><p>Saved on this device only. Clearing it starts you from zero.</p><button class="btn ghost" id="reset">Reset progress</button></div>
+ </div>`;
+}
+
+/* ---------------- quiz ---------------- */
+let Z=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(mode,id){
+ let qs,title;
+ if(mode==='lvl'){const l=LVL[id];qs=shuffle(l.qs.map(q=>q.id));title=l.track.name+' · '+l.title}
+ else if(mode==='review'){qs=shuffle(S.review).slice(0,8);title='Review pile'}
+ else{qs=BOSS.qs.map(q=>q.id);title=BOSS.title}
+ Z={mode,id,qs,i:0,score:0,title};renderQ();
+}
+function renderQ(){
+ scrollTo(0,0);
+ const q=Q[Z.qs[Z.i]];Z.order=q.t==='mc'?shuffle(q.o.map((_,k)=>k)):null;Z.done=false;
+ app.innerHTML=`<div class="qcard">
+ <div class="qtop"><button class="btn ghost" data-go="home">← Map</button><div class="prog"><i style="width:${Z.i/Z.qs.length*100}%"></i></div><span class="tag">${Z.i+1} / ${Z.qs.length}</span></div>
+ <span class="tag">${esc(Z.title)}</span>
+ <h2>${esc(q.q)}</h2>
+ ${q.c?`<pre class="code">${esc(q.c)}</pre>`:''}
+ ${q.t==='mc'?`<div class="opts">${Z.order.map(k=>`<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div>`
+ :`<form class="ans" id="af"><input id="ai" autocomplete="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer"><button class="btn" type="submit">Check</button></form>`}
+ <div id="fb"></div></div>`;
+ const ai=$('ai');if(ai)ai.focus();
+}
+const norm=s=>String(s).trim().toLowerCase().replace(/^['"`]+|['";`]+$/g,'').replace(/\s+/g,' ');
+function answer(given){
+ if(Z.done)return;Z.done=true;
+ const q=Q[Z.qs[Z.i]];
+ const ok=q.t==='mc'?given===q.a:q.a.some(a=>norm(a)===norm(given)||norm(a).replace(/ /g,'')===norm(given).replace(/ /g,''));
+ if(q.t==='mc')app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const k=+b.dataset.k;if(k===q.a)b.classList.add('right');else if(k===given)b.classList.add('wrong')});
+ else{$('ai').disabled=true;app.querySelector('#af button').disabled=true}
+ if(!ok){const c=app.querySelector('.qcard');c&&c.classList.remove('shake');void(c&&c.offsetWidth);c&&c.classList.add('shake')}
+ S.ans=(S.ans||0)+1;if(ok)S.cor=(S.cor||0)+1;
+ const inRev=S.review.includes(q.id);
+ if(ok){Z.score++;gain(Z.mode==='review'?5:10);if(inRev)S.review=S.review.filter(x=>x!==q.id)}
+ else if(!inRev)S.review.push(q.id);
+ save();
+ const right=q.t==='mc'?q.o[q.a]:q.a[0];
+ const last=Z.i===Z.qs.length-1;
+ $('fb').innerHTML=`<div class="why ${ok?'ok':''}"><b>${ok?'Correct':'Not quite. Answer: '+esc(right)}</b>${esc(q.w)}${ok?'':'<br><small>Added to your review pile.</small>'}</div>
+ <div class="row" style="margin-top:14px"><button class="btn em" id="nx">${last?'See results':'Next question'}</button></div>`;
+ $('nx').focus();
+}
+function finish(){
+ scrollTo(0,0);
+ const n=Z.qs.length,s=Z.score;let msg,extra='';
+ if(Z.mode==='lvl'){
+  const l=LVL[Z.id],was=passed(l.id);
+  S.best[l.id]=Math.max(S.best[l.id]||0,s);
+  if(s>=4&&!was){gain(25);extra=' +25 XP level bonus.'}
+  msg=s>=4?(l.lab?`Checkpoint passed.${extra} The lab "${LABS[l.lab].title}" is open: do it to turn this into real skill.`:`Checkpoint passed.${extra} Next level unlocked.`):`You need 4 out of 5. Read the explanations for what you missed, then try again. Your misses are in the review pile.`;
+ }else if(Z.mode==='boss'){
+  const ok=s>=5;if(ok&&!S.boss){S.boss=true;gain(100);extra=' +100 XP.'}
+  msg=ok?`Incident handled.${extra} Write this one up in your Lab Notebook: timeline, IP, account, actions.`:'You need 5 out of 6 to close the incident. Review and go again.';
+ }else msg=S.review.length?`${S.review.length} left in your pile. They come back until you get them right.`:'Review pile cleared.';
+ S.hist=(S.hist||[]);S.hist.unshift({t:Date.now(),title:Z.title,s,n,mode:Z.mode});S.hist=S.hist.slice(0,50);
+ const won=(Z.mode==='lvl'&&s>=4)||(Z.mode==='boss'&&s>=5)||(Z.mode==='review'&&s===n);
+ save();if(won)confetti();
+ app.innerHTML=`<div class="qcard res"><span class="tag">${esc(Z.title)}</span><div class="big">${s}/${n}</div><p>${esc(msg)}</p>
+ <div class="row" style="justify-content:center">${Z.mode==='lvl'&&LVL[Z.id].lab&&passed(Z.id)?`<button class="btn em" data-lab="${LVL[Z.id].lab}">Open the lab</button>`:''}
+ <button class="btn ${Z.mode==='lvl'&&passed(Z.id)?'ghost':''}" data-again="1">Play again</button><button class="btn ghost" data-go="home">Back to map</button></div></div>`;
+}
+
+/* ---------------- labs: Pyodide engine ---------------- */
+const PY='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+let pyP=null,sqlReady=false;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load the Python engine. Check your connection.'));document.head.appendChild(s)});
+async function engine(sql){
+ if(!pyP)pyP=(async()=>{await loadScript(PY+'pyodide.js');return await loadPyodide({indexURL:PY})})();
+ let py;try{py=await pyP}catch(e){pyP=null;throw e}
+ if(sql&&!sqlReady){await py.loadPackage('sqlite3');sqlReady=true}
+ return py;
+}
+const RUN_PY=`
+import io, sys, json
+_buf = io.StringIO(); _old = sys.stdout; sys.stdout = _buf; sys.stderr = _buf
+_res = "pass"
+try:
+    _ns = {"__name__": "__main__"}
+    exec(USER_CODE, _ns)
+    if TEST_CODE:
+        exec(TEST_CODE, _ns)
+except AssertionError as e:
+    _res = "fail:" + (str(e) or "A test did not pass.")
+except Exception as e:
+    _res = "error:" + type(e).__name__ + ": " + str(e)
+finally:
+    sys.stdout = _old; sys.stderr = sys.__stderr__
+json.dumps([_res, _buf.getvalue()])
+`;
+const RUN_SQL=`
+import sqlite3, json
+_con = sqlite3.connect(":memory:"); _con.executescript(SEED)
+def _n(rs): return [[round(v, 2) if isinstance(v, float) else v for v in r] for r in rs]
+try:
+    _cur = _con.execute(USER_SQL.strip().rstrip(";"))
+    _cols = [d[0] for d in (_cur.description or [])]
+    _rows = [list(r) for r in _cur.fetchall()]
+    _o = {"cols": _cols, "rows": _rows[:60], "total": len(_rows)}
+    if EXPECT:
+        _exp = [list(r) for r in _con.execute(EXPECT).fetchall()]
+        _a, _b = _n(_rows), _n(_exp)
+        if not ORDERED:
+            _a, _b = sorted(map(str, _a)), sorted(map(str, _b))
+        _o["ok"] = _a == _b
+        _o["er"] = len(_exp); _o["ec"] = len(_exp[0]) if _exp else 0
+    _out = json.dumps(_o)
+except Exception as e:
+    _out = json.dumps({"err": str(e)})
+_out
+`;
+const tbl=(cols,rows)=>`<div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v===null?'NULL':v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+let LB=null;
+function openLab(id){
+ scrollTo(0,0);
+ const L=LABS[id];LB={id,fails:0};
+ app.innerHTML=`<div class="qtop"><button class="btn ghost" data-go="home">← Map</button><span class="tag">${L.free?'Sandbox':'Lab · +50 XP'}${S.labs[id]?' · solved':''}</span></div>
+ <div class="lab"><div>
+  <span class="tag">${L.kind==='py'?'Python':'SQL'}</span><h2>${esc(L.title)}</h2>
+  <div class="brief"><p>${esc(L.brief)}</p></div>
+  <textarea id="ed" spellcheck="false" aria-label="Code editor">${esc(L.start)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn em" id="run">${L.free?'Run':'Run & check'}</button>${L.hint?'<button class="btn ghost" id="hb">Hint</button>':''}<button class="btn ghost" id="rs">Reset code</button></div>
+  <div id="hx"></div>
+ </div><div>
+  <span class="tag">Output</span>
+  <div class="out" id="out">Press ${L.free?'Run':'Run & check'}. The first run loads the Python engine (about 10 MB), so give it a few seconds.</div>
+  ${L.kind==='sql'?`<details open><summary>sales table</summary>${tbl(SALES_COLS,SALES)}</details><details><summary>logins table</summary>${tbl(LOGIN_COLS,LOGINS)}</details><p class="tag" style="font-weight:400">Practice data, made up for this game.</p>`:''}
+ </div></div>`;
+}
+async function runLab(){
+ const L=LABS[LB.id],code=$('ed').value,out=$('out'),btn=$('run');
+ btn.disabled=true;out.textContent=pyP?'Running…':'Loading Python engine… (first time only)';
+ try{
+  const py=await engine(L.kind==='sql');out.textContent='Running…';
+  let ok=null,html='';
+  if(L.kind==='py'){
+   py.globals.set('USER_CODE',code);py.globals.set('TEST_CODE',L.free?'':L.test);
+   const [res,printed]=JSON.parse(py.runPython(RUN_PY));
+   html=(printed?esc(printed):'<i>(nothing printed)</i>');
+   if(res.startsWith('error:')){ok=false;html+=`\n\n<span class="no">Error</span> ${esc(res.slice(6))}`}
+   else if(!L.free){ok=res==='pass';html+=ok?`\n\n<span class="ok">All tests passed.</span>`:`\n\n<span class="no">Test failed:</span> ${esc(res.slice(5))}`}
+  }else{
+   py.globals.set('USER_SQL',code);py.globals.set('SEED',SEED);py.globals.set('EXPECT',L.free?'':L.expect);py.globals.set('ORDERED',!!L.ordered);
+   const o=JSON.parse(py.runPython(RUN_SQL));
+   if(o.err){ok=false;html=`<span class="no">SQL error</span> ${esc(o.err)}`}
+   else{
+    html=(o.cols.length?tbl(o.cols,o.rows):'<i>(no rows)</i>')+`<div style="margin-top:8px">${o.total} row${o.total===1?'':'s'}</div>`;
+    if(!L.free){ok=o.ok;html+=ok?`<div class="ok" style="margin-top:8px">Correct result.</div>`:`<div class="no" style="margin-top:8px">Not the expected result.</div>Expected ${o.er} row${o.er===1?'':'s'} with ${o.ec} column${o.ec===1?'':'s'}${L.ordered?', in the right order':''}.`}
+   }
+  }
+  out.innerHTML=html;
+  if(ok===true&&!S.labs[LB.id]){S.labs[LB.id]=true;gain(50);out.innerHTML+=`<div class="ok" style="margin-top:8px">+50 XP</div>`}
+  if(ok===false){LB.fails++;if(LB.fails>=3&&L.sol&&!$('sb'))$('hx').insertAdjacentHTML('beforeend','<button class="btn ghost" id="sb" style="margin-top:10px">Show a solution</button>')}
+ }catch(e){out.innerHTML=`<span class="no">Could not run.</span> ${esc(e.message||e)}`}
+ btn.disabled=false;
+}
+
+/* ---------------- events ---------------- */
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lvl)return start('lvl',b.dataset.lvl);
+ if(b.dataset.lab)return openLab(b.dataset.lab);
+ if(b.dataset.k!=null)return answer(+b.dataset.k);
+ if(b.dataset.again)return start(Z.mode,Z.id);
+ const g=b.dataset.go;
+ if(g==='home')return home();
+ if(g==='review')return S.review.length?start('review'):home();
+ if(g==='boss')return start('boss');
+ if(g==='board')return board();
+ if(b.id==='nx'){Z.i++;return Z.i<Z.qs.length?renderQ():finish()}
+ if(b.id==='run')return runLab();
+ if(b.id==='rs'){$('ed').value=LABS[LB.id].start;return}
+ if(b.id==='hb'){if(!$('hint'))$('hx').insertAdjacentHTML('afterbegin',`<div class="hint" id="hint">${esc(LABS[LB.id].hint)}</div>`);return}
+ if(b.id==='sb'){b.outerHTML=`<pre class="code" style="margin-top:10px">${esc(LABS[LB.id].sol)}</pre><p class="tag" style="font-weight:400">Type it out yourself rather than pasting. That is what builds the memory.</p>`;return}
+ if(b.id==='reset'){b.outerHTML='<span>Sure? </span><button class="btn" id="reset2">Yes, wipe it</button> <button class="btn ghost" data-go="home">Cancel</button>';return}
+ if(b.id==='reset2'){S=def();save();home()}
+});
+app.addEventListener('change',e=>{if(e.target.id==='rlsel'){S.rl=+e.target.value;save();home()}});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='af'){const v=$('ai').value;if(v.trim())answer(v)}});
+app.addEventListener('keydown',e=>{
+ if(e.target.id!=='ed')return;
+ if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end')}
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runLab()}
+});
+
+
+/* ---------------- scoreboard ---------------- */
+const acc=()=>S.ans?Math.round(S.cor/S.ans*100):0;
+const stars=b=>b==null?'<span class="st off">☆☆☆</span>':`<span class="st">${'★'.repeat(b>=5?3:b>=4?2:b>=2?1:0)}${'☆'.repeat(3-(b>=5?3:b>=4?2:b>=2?1:0))}</span>`;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+function tiles(){
+ const labs=Object.keys(S.labs).filter(k=>S.labs[k]).length;
+ return `<div class="tiles">${[[S.xp,'Total XP','⚡'],[acc()+'%','Accuracy','🎯'],[(S.bs||0)+' d','Best streak','🔥'],[Object.keys(S.best).filter(passed).length+'/'+Object.keys(LVL).length,'Levels passed','🏅'],[labs+'/8','Labs solved','🧪'],[S.ans||0,'Questions answered','📝']].map(([v,l,i])=>`<div class="tile"><span class="ti">${i}</span><b>${esc(v)}</b><small>${l}</small></div>`).join('')}</div>`;
+}
+function boardCard(){
+ const last=(S.hist||[]).slice(0,3);
+ return `<section class="boardcard"><div class="bc-h"><h2>🏆 Scoreboard</h2><button class="btn em" data-go="board">Open scoreboard</button></div>${tiles()}
+ ${last.length?`<div class="recent">${last.map(h=>`<div><span>${esc(h.title)}</span><b class="${h.s/h.n>=.8?'good':''}">${h.s}/${h.n}</b><small>${ago(h.t)}</small></div>`).join('')}</div>`:'<p class="muted">Finish a level and your results show up here.</p>'}</section>`;
+}
+function board(){
+ stats();scrollTo(0,0);
+ const {r,n}=rank(S.xp);
+ app.innerHTML=`<div class="qtop"><button class="btn ghost" data-go="home">← Map</button><span class="tag">Your scoreboard</span></div>
+ <section class="boardcard big"><div class="bc-h"><div><h2>${esc(r[1])}</h2><p class="muted">${n?`${n[0]-S.xp} XP to ${esc(n[1])}`:'Top rank reached'}</p></div><div class="ring" style="--p:${n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100}"><span>${S.xp}<small>XP</small></span></div></div>${tiles()}</section>
+ <h2 class="sec">Best score per level</h2>
+ <div class="scroll"><table class="lb"><thead><tr><th>Track</th><th>Level</th><th>Best</th><th>Stars</th><th>Lab</th></tr></thead><tbody>
+ ${Object.values(LVL).map(l=>`<tr class="${passed(l.id)?'ok':''}"><td>${esc(l.track.name)}</td><td>${esc(l.title)}</td><td>${S.best[l.id]!=null?S.best[l.id]+'/5':'–'}</td><td>${stars(S.best[l.id])}</td><td>${l.lab?(S.labs[l.lab]?'✅':'—'):''}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h2 class="sec">Recent runs</h2>
+ ${(S.hist||[]).length?`<div class="scroll"><table class="lb"><thead><tr><th>When</th><th>What</th><th>Score</th></tr></thead><tbody>${S.hist.slice(0,15).map(h=>`<tr><td>${ago(h.t)}</td><td>${esc(h.title)}</td><td><b class="${h.s/h.n>=.8?'good':''}">${h.s}/${h.n}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No runs yet. Start a level from the map.</p>'}
+ <p class="muted" style="margin-top:18px">Stars: ★ 2/5 · ★★ 4/5 (pass) · ★★★ 5/5 (perfect).</p>`;
+}
+/* ---------------- juice: xp pop, confetti, ripple ---------------- */
+function xpPop(n){const e=document.createElement('div');e.className='xppop';e.textContent='+'+n+' XP';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cols=['#00c8d6','#2f6bff','#0b1220','#ffc53d','#ff6b9a','#3fe3f2'];
+ for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.setProperty('--dx',(Math.random()*200-100)+'px');c.style.setProperty('--r',(Math.random()*720)+'deg');c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}
+}
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('.btn,.lvl,.opt,.chip,.navb,#install');if(!b||b.disabled)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');
+ sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600);
+});
+document.getElementById('sbtn').addEventListener('click',()=>board());
+
+/* ---------------- boot ---------------- */
+home();
+}
+</script>
+<script>
+/* Installable app: offline support + "Install app" button */
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+let deferredPrompt=null;
+const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;ib.style.display='inline-block'});
+ib.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;ib.style.display='none'});
+addEventListener('appinstalled',()=>{ib.style.display='none'});
+</script>
+
+<style id="light-theme">
+:root{color-scheme:light;--bg:#f5f9fc;--ink:#0b1220;--em:#00b8cc;--emd:#0077a8;--blue:#2f6bff;--pk:#e9f8ff;--pki:#0b3b5c;--line:#0b122014;--card:#ffffff;--mut:#5a6b7b;--bad:#d6334a;--sh:0 1px 2px #0b12200d,0 8px 24px #0b122012}
+body{background:radial-gradient(900px 500px at 100% 0,#00c8d61f,transparent 60%),radial-gradient(800px 500px at 0 40%,#2f6bff14,transparent 60%),#f5f9fc;background-attachment:fixed;color:var(--ink)}
+.kd .wrap{min-height:52px}.navr{display:flex;gap:8px;align-items:center}
+.navb{background:#ffffff14;color:#fff;border:1px solid #ffffff2e;min-height:36px;padding:6px 14px;font-weight:600;position:relative;overflow:hidden}
+.navb:hover{background:#ffffff26}
+#top{background:linear-gradient(120deg,#00c8d6,#1f8fff,#2f6bff,#00c8d6);background-size:300% 300%;animation:hue 14s ease infinite}
+@keyframes hue{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#emblem{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 18px 26px #0b122040)}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+.stat{background:#ffffff26;color:#fff;border:1px solid #ffffff4d;backdrop-filter:blur(6px);transition:transform .2s}
+.stat:hover{transform:translateY(-3px)}
+.xpbar{background:#ffffff40}.xpbar i{background:#fff;box-shadow:0 0 14px #fff}
+.side>div,.track,.boardcard{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.side>div:first-child[style*="grid-column"]{border:1px solid #00b8cc66;background:linear-gradient(120deg,#ffffff,#effbff)}
+.band{background:linear-gradient(120deg,#e9f8ff,#eef3ff);color:var(--pki);border:1px solid #2f6bff26;box-shadow:var(--sh)}
+.band h2{color:#0b1220}
+.btn{position:relative;overflow:hidden;background:#0b1220;color:#fff;border:0;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 22px #0b122030}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.em{background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;box-shadow:0 8px 20px #2f6bff40}
+.btn.em:hover:not(:disabled){box-shadow:0 12px 28px #2f6bff59}
+.btn.ghost{background:#fff;color:#0b1220;border:1.5px solid #0b122026}
+.btn.ghost:hover:not(:disabled){border-color:#00b8cc;color:#0077a8}
+.lvl{position:relative;overflow:hidden;background:#f7fbfd;border:1px solid var(--line);transition:transform .15s,box-shadow .2s,border-color .2s}
+.lvl:not(.lock):hover{transform:translateX(4px);border-color:#00b8cc;box-shadow:0 6px 18px #00b8cc26}
+.lvl .n{background:#fff;border:2px solid #0b12201f}
+.lvl.pass .n{background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;border-color:transparent}
+.lvl.next{border-color:#00b8cc;background:#effbff}
+.lvl.next .n{border-color:#00b8cc;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #00b8cc80}100%{box-shadow:0 0 0 12px #00b8cc00}}
+.chip{position:relative;overflow:hidden;color:#0077a8;border-color:#00b8cc}
+.chip.done{background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;border-color:transparent}
+.boss{background:linear-gradient(120deg,#0b1220,#13224a);box-shadow:0 14px 34px #0b122040;border:0}
+.opt{position:relative;overflow:hidden;background:#fff;border:1.5px solid var(--line);box-shadow:0 1px 2px #0b12200a;transition:transform .12s,border-color .2s,box-shadow .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:#00b8cc;box-shadow:0 8px 18px #00b8cc26}
+.opt.right{background:linear-gradient(120deg,#00c8d6,#2f6bff);color:#fff;border-color:transparent;animation:pop .35s}
+.opt.wrong{background:#fff1f3;border-color:var(--bad);color:var(--bad)}
+@keyframes pop{50%{transform:scale(1.03)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.why{background:#e9f8ff;color:#0b3b5c;border:1px solid #00b8cc40}
+.why.ok{background:linear-gradient(120deg,#e6fbf7,#e9f8ff);color:#0b3b5c;border-color:#00b8cc80}
+.ans input{background:#fff;color:var(--ink);border:1.5px solid #0b122026}
+.ans input:focus{border-color:#00b8cc;box-shadow:0 0 0 4px #00b8cc26;outline:0}
+.prog{background:#0b122014}.prog i{background:linear-gradient(90deg,#00c8d6,#2f6bff);transition:width .4s}
+.tag{color:#0077a8}
+.brief,.out{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.hint{background:#fff8e6;color:#6b4e00;border:1px solid #ffc53d80}
+.track h3 small,.lvl small,.track>p,.side p,.muted{color:var(--mut)}
+/* entrance */
+#app>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(5){animation-delay:.2s}#app>*:nth-child(6){animation-delay:.25s}
+.track{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}.track:nth-child(2){animation-delay:.08s}.track:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+/* scoreboard */
+.boardcard{border-radius:16px;padding:20px;margin-top:28px}
+.bc-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bc-h h2{font-size:26px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.tile{background:linear-gradient(160deg,#fff,#f2fbff);border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 24px #2f6bff1f}
+.tile .ti{font-size:22px;display:block}.tile b{display:block;font-size:24px;line-height:1.2;background:linear-gradient(120deg,#00a6bb,#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile small{color:var(--mut)}
+.recent{display:grid;gap:8px;margin-top:14px}
+.recent div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:#f7fbfd;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.recent small{color:var(--mut)}
+b.good{color:#0a8f6a}
+.sec{font-size:24px;margin:28px 0 10px}
+table.lb{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--sh);font-size:14px}
+table.lb th{background:#0b1220;color:#fff;padding:10px}
+table.lb td{padding:9px 10px}
+table.lb tr.ok td{background:#f0fcff}
+.st{color:#f5a700;letter-spacing:2px}.st.off{color:#c9d3dc}
+.ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(#2f6bff calc(var(--p)*1%),#e6eef5 0);display:grid;place-items:center}
+.ring span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1}
+.ring small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+/* ripple, xp pop, confetti */
+.rip{position:absolute;border-radius:50%;transform:scale(0);background:#ffffff80;animation:rip .6s ease-out;pointer-events:none}
+.btn.ghost .rip,.opt .rip,.lvl .rip,.chip .rip{background:#00b8cc40}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.xppop{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:60;font:800 28px Poppins,sans-serif;background:linear-gradient(120deg,#00c8d6,#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:xp 1.2s ease-out forwards;pointer-events:none}
+@keyframes xp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:70;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+textarea{background:#0b1220;color:#d6f6ff}
+</style>
+</body>
+</html>
